@@ -6,7 +6,8 @@ const {
 function MemosHandler(db) {
     "use strict";
 
-    const memosDAO = new MemosDAO(db);
+    const escapeHtml = require('escape-html');
+const memosDAO = new MemosDAO(db);
 
     this.addMemos = (req, res, next) => {
 
@@ -25,7 +26,7 @@ function MemosHandler(db) {
         memosDAO.getAllMemos((err, docs) => {
             if (err) return next(err);
             return res.render("memos", {
-                memosList: docs,
+                memosList: docs.map(escapeHtml),
                 userId: userId,
                 environmentalScripts
             });
