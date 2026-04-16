@@ -26,7 +26,7 @@ function ContributionsDAO(db) {
         };
 
         contributionsDB.update({
-            userId
+            userId: parsedUserId
             },
             contributions, {
                 upsert: true
