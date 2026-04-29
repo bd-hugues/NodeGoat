@@ -1,3 +1,4 @@
+const validator = require('validator');
 const AllocationsDAO = require("../data/allocations-dao").AllocationsDAO;
 const {
     environmentalScripts
@@ -19,11 +20,14 @@ function AllocationsHandler(db) {
         const {
             threshold
         } = req.query;
+        // Sanitize inputs to prevent XSS
+        const sanitizedUserId = validator.escape(userId.toString());
+        const sanitizedThreshold = threshold ? validator.escape(threshold.toString()) : threshold;
 
         allocationsDAO.getByUserIdAndThreshold(userId, threshold, (err, allocations) => {
             if (err) return next(err);
             return res.render("allocations", {
-                userId,
+                userId: sanitizedUserId,
                 allocations,
                 environmentalScripts
             });
